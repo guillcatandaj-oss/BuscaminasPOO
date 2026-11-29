@@ -15,6 +15,7 @@ public class Tablero implements Serializable {
 		casillas = new Casilla [10][10];
 		inicializarTablero();
 		colocarMinas();
+		calcularMinasAdyacentes();
 	}
 	
 	private void inicializarTablero() {
@@ -38,6 +39,32 @@ public class Tablero implements Serializable {
 				
 			}
 		}
+	}
+	
+	public void calcularMinasAdyacentes() {
+		for (int fila=0; fila < 10; fila++) {
+			for (int columna=0; columna < 10; columna++) {
+				if (casillas[fila][columna] instanceof CasillaNormal) {
+					int minas = contarMinasAlrededor (fila, columna);
+					((CasillaNormal)casillas[fila][columna]).setMinasAlrededor(minas);
+				}
+			}
+		}
+	}
+	
+	private int contarMinasAlrededor (int fila, int columna) {
+		int contador = 0;
+				for (int i = fila - 1; i <= fila + 1 ; i++) {
+					for (int j = columna -1; j <= columna + 1; j++) {
+						if (i <=0 && i < 10 && j >= 0 && j < 10) {
+							if (casillas[i][j] instanceof CasillaMina) {
+								contador++;
+							}
+						}
+					}
+				}
+				
+				return contador;
 	}
 
 	public Casilla[][] getCasilla() {
