@@ -14,7 +14,12 @@ public class JuegoControlador {
 	}
 
 	public void iniciarJuego() {
+
 		vista.mostrarTablero(tablero);
+
+		String coordenada = vista.leerCoordenada();
+
+		System.out.println("Coordenada ingresada: " + coordenada);
 	}
 
 	public static void main(String[] args) {
