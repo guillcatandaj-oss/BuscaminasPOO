@@ -19,7 +19,54 @@ public class JuegoControlador {
 
 		String coordenada = vista.leerCoordenada();
 
-		System.out.println("Coordenada ingresada: " + coordenada);
+		if (!coordenadaValida(coordenada)) {
+
+			System.out.println("Coordenada inválida.");
+
+			return;
+		}
+
+		int fila = obtenerFila(coordenada);
+		int columna = obtenerColumna(coordenada);
+
+		System.out.println("Fila: " + fila);
+		System.out.println("Columna: " + columna);
+	}
+
+	private boolean coordenadaValida(String coordenada) {
+
+		if (coordenada.length() < 2 || coordenada.length() > 3) {
+			return false;
+		}
+
+		char fila = coordenada.charAt(0);
+
+		if (fila < 'A' || fila > 'J') {
+			return false;
+		}
+
+		try {
+
+			int columna = Integer.parseInt(coordenada.substring(1));
+
+			return columna >= 1 && columna <= 10;
+
+		} catch (NumberFormatException e) {
+
+			return false;
+		}
+	}
+
+	private int obtenerFila(String coordenada) {
+
+		return coordenada.charAt(0) - 'A';
+
+	}
+
+	private int obtenerColumna(String coordenada) {
+
+		return Integer.parseInt(coordenada.substring(1)) - 1;
+
 	}
 
 	public static void main(String[] args) {
@@ -27,5 +74,6 @@ public class JuegoControlador {
 		JuegoControlador controlador = new JuegoControlador();
 
 		controlador.iniciarJuego();
+
 	}
 }
