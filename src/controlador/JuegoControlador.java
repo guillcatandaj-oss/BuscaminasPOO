@@ -1,5 +1,6 @@
 package controlador;
 
+import modelo.CasillaMina;
 import modelo.Tablero;
 import vista.ConsolaVista;
 
@@ -29,9 +30,19 @@ public class JuegoControlador {
 		int fila = obtenerFila(coordenada);
 		int columna = obtenerColumna(coordenada);
 
+		if (tablero.obtenerCasilla(fila, columna) instanceof CasillaMina) {
+
+			System.out.println("================================");
+			System.out.println("GAME OVER");
+			System.out.println("Has descubierto una mina.");
+			System.out.println("================================");
+
+			return;
+		}
+
 		tablero.obtenerCasilla(fila, columna).descubrir();
 
-		System.out.println("Casilla descubierta.");
+		System.out.println("Casilla descubierta correctamente.");
 	}
 
 	private boolean coordenadaValida(String coordenada) {
