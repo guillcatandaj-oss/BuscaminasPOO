@@ -1,6 +1,7 @@
 package modelo;
 
 import java.io.Serializable;
+
 import interfaces.Descubrible;
 
 public abstract class Casilla implements Descubrible, Serializable {
@@ -29,6 +30,14 @@ public abstract class Casilla implements Descubrible, Serializable {
 
 	public void setMarcada(boolean marcada) {
 		this.marcada = marcada;
+	}
+
+	public void marcar() {
+		this.marcada = true;
+	}
+
+	public void desmarcar() {
+		this.marcada = false;
 	}
 
 	@Override

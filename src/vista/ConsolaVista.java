@@ -35,7 +35,11 @@ public class ConsolaVista {
 
 				Casilla casilla = casillas[fila][columna];
 
-				if (!casilla.isDescubierta()) {
+				if (casilla.isMarcada()) {
+
+					System.out.print("F ");
+
+				} else if (!casilla.isDescubierta()) {
 
 					System.out.print("* ");
 

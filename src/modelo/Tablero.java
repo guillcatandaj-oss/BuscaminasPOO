@@ -21,9 +21,13 @@ public class Tablero implements Serializable {
 	}
 
 	private void inicializarTablero() {
+
 		for (int fila = 0; fila < 10; fila++) {
+
 			for (int columna = 0; columna < 10; columna++) {
+
 				casillas[fila][columna] = new CasillaNormal();
+
 			}
 		}
 	}
@@ -31,6 +35,7 @@ public class Tablero implements Serializable {
 	private void colocarMinas() {
 
 		Random random = new Random();
+
 		int minasColocadas = 0;
 
 		while (minasColocadas < NUMERO_MINAS) {
@@ -41,6 +46,7 @@ public class Tablero implements Serializable {
 			if (!(casillas[fila][columna] instanceof CasillaMina)) {
 
 				casillas[fila][columna] = new CasillaMina();
+
 				minasColocadas++;
 
 			}
@@ -57,8 +63,8 @@ public class Tablero implements Serializable {
 
 					int minas = contarMinasAlrededor(fila, columna);
 
-					((CasillaNormal) casillas[fila][columna]).setMinasAlrededor(minas);
-
+					((CasillaNormal) casillas[fila][columna])
+							.setMinasAlrededor(minas);
 				}
 			}
 		}
@@ -77,6 +83,7 @@ public class Tablero implements Serializable {
 					if (casillas[i][j] instanceof CasillaMina) {
 
 						contador++;
+
 					}
 				}
 			}
@@ -86,7 +93,24 @@ public class Tablero implements Serializable {
 	}
 
 	public Casilla obtenerCasilla(int fila, int columna) {
+
 		return casillas[fila][columna];
+
+	}
+
+	public void marcarCasilla(int fila, int columna) {
+
+		Casilla casilla = casillas[fila][columna];
+
+		if (casilla.isMarcada()) {
+
+			casilla.desmarcar();
+
+		} else {
+
+			casilla.marcar();
+
+		}
 	}
 
 	public Casilla[][] getCasillas() {
