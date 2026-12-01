@@ -29,8 +29,9 @@ public class JuegoControlador {
 		int fila = obtenerFila(coordenada);
 		int columna = obtenerColumna(coordenada);
 
-		System.out.println("Fila: " + fila);
-		System.out.println("Columna: " + columna);
+		tablero.obtenerCasilla(fila, columna).descubrir();
+
+		System.out.println("Casilla descubierta.");
 	}
 
 	private boolean coordenadaValida(String coordenada) {
@@ -58,15 +59,11 @@ public class JuegoControlador {
 	}
 
 	private int obtenerFila(String coordenada) {
-
 		return coordenada.charAt(0) - 'A';
-
 	}
 
 	private int obtenerColumna(String coordenada) {
-
 		return Integer.parseInt(coordenada.substring(1)) - 1;
-
 	}
 
 	public static void main(String[] args) {
@@ -74,6 +71,5 @@ public class JuegoControlador {
 		JuegoControlador controlador = new JuegoControlador();
 
 		controlador.iniciarJuego();
-
 	}
 }
