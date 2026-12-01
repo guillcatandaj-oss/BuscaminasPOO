@@ -1,13 +1,11 @@
 package modelo;
 
-/**
- * Representa una casilla que contiene una mina.
- */
 public class CasillaMina extends Casilla {
-	
+
+	private static final long serialVersionUID = 1L;
+
 	@Override
 	public String mostrarContenido() {
 		return "X";
 	}
-
 }

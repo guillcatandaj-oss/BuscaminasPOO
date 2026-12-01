@@ -3,8 +3,6 @@ package vista;
 import java.util.Scanner;
 
 import modelo.Casilla;
-import modelo.CasillaMina;
-import modelo.CasillaNormal;
 import modelo.Tablero;
 
 public class ConsolaVista {
@@ -17,26 +15,33 @@ public class ConsolaVista {
 
 	public void mostrarTablero(Tablero tablero) {
 
-		Casilla[][] casillas = tablero.getCasilla();
+		Casilla[][] casillas = tablero.getCasillas();
+
+		System.out.println();
+
+		System.out.print("   ");
+
+		for (int i = 1; i <= 10; i++) {
+			System.out.print(i + " ");
+		}
 
 		System.out.println();
 
 		for (int fila = 0; fila < 10; fila++) {
 
+			System.out.print((char) ('A' + fila) + "  ");
+
 			for (int columna = 0; columna < 10; columna++) {
 
-				if (casillas[fila][columna] instanceof CasillaMina) {
+				Casilla casilla = casillas[fila][columna];
 
-					System.out.print(" X ");
+				if (!casilla.isDescubierta()) {
+
+					System.out.print("* ");
 
 				} else {
 
-					CasillaNormal casilla =
-							(CasillaNormal) casillas[fila][columna];
-
-					System.out.print(" "
-							+ casilla.getMinasAlrededor()
-							+ " ");
+					System.out.print(casilla.mostrarContenido() + " ");
 				}
 			}
 
