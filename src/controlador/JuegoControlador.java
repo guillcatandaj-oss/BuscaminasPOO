@@ -1,5 +1,7 @@
 package controlador;
 
+import excepciones.CasillaYaDescubiertaException;
+import modelo.Casilla;
 import modelo.CasillaMina;
 import modelo.Tablero;
 import vista.ConsolaVista;
@@ -23,26 +25,49 @@ public class JuegoControlador {
 		if (!coordenadaValida(coordenada)) {
 
 			System.out.println("Coordenada inválida.");
-
 			return;
 		}
 
 		int fila = obtenerFila(coordenada);
 		int columna = obtenerColumna(coordenada);
 
-		if (tablero.obtenerCasilla(fila, columna) instanceof CasillaMina) {
+		Casilla casilla = tablero.obtenerCasilla(fila, columna);
 
-			System.out.println("================================");
+		try {
+
+			descubrirCasilla(casilla);
+
+		} catch (CasillaYaDescubiertaException e) {
+
+			System.out.println(e.getMessage());
+			return;
+		}
+
+		if (casilla instanceof CasillaMina) {
+
+			System.out.println("========================");
 			System.out.println("GAME OVER");
-			System.out.println("Has descubierto una mina.");
-			System.out.println("================================");
+			System.out.println("========================");
 
 			return;
 		}
 
-		tablero.obtenerCasilla(fila, columna).descubrir();
-
 		System.out.println("Casilla descubierta correctamente.");
+
+		vista.mostrarTablero(tablero);
+	}
+
+	private void descubrirCasilla(Casilla casilla)
+			throws CasillaYaDescubiertaException {
+
+		if (casilla.isDescubierta()) {
+
+			throw new CasillaYaDescubiertaException(
+					"La casilla ya fue descubierta.");
+
+		}
+
+		casilla.descubrir();
 	}
 
 	private boolean coordenadaValida(String coordenada) {
