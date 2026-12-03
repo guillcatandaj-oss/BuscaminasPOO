@@ -22,12 +22,13 @@ public class Serializador {
 
 			salida.close();
 
-			System.out.println("Partida guardada correctamente.");
+			System.out.println(
+					"Partida guardada correctamente.");
 
 		} catch (IOException e) {
 
-			System.out.println("Error al guardar partida.");
-
+			System.out.println(
+					"Error al guardar partida.");
 		}
 	}
 
@@ -48,7 +49,8 @@ public class Serializador {
 
 		} catch (Exception e) {
 
-			System.out.println("Error al cargar partida.");
+			System.out.println(
+					"Error al cargar partida.");
 
 			return null;
 		}
