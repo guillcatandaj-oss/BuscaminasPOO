@@ -31,7 +31,10 @@ public class JuegoControlador {
 		int fila = obtenerFila(coordenada);
 		int columna = obtenerColumna(coordenada);
 
-		Casilla casilla = tablero.obtenerCasilla(fila, columna);
+		Casilla casilla =
+				tablero.obtenerCasilla(
+						fila,
+						columna);
 
 		try {
 
@@ -39,54 +42,95 @@ public class JuegoControlador {
 
 		} catch (CasillaYaDescubiertaException e) {
 
-			System.out.println(e.getMessage());
+			System.out.println(
+					e.getMessage());
+
 			return;
 		}
 
 		if (casilla instanceof CasillaMina) {
 
-			System.out.println("========================");
-			System.out.println("GAME OVER");
-			System.out.println("========================");
+			System.out.println(
+					"========================");
+
+			System.out.println(
+					"GAME OVER");
+
+			System.out.println(
+					"Has descubierto una mina.");
+
+			System.out.println(
+					"========================");
 
 			return;
 		}
 
-		System.out.println("Casilla descubierta correctamente.");
+		tablero.descubrirCasillasVacias(
+				fila,
+				columna);
+
+		if (tablero.verificarVictoria()) {
+
+			System.out.println(
+					"=====================");
+
+			System.out.println(
+					"¡FELICIDADES!");
+
+			System.out.println(
+					"HAS GANADO");
+
+			System.out.println(
+					"=====================");
+
+			return;
+		}
+
+		System.out.println(
+				"Casilla descubierta correctamente.");
 
 		vista.mostrarTablero(tablero);
 	}
 
-	private void descubrirCasilla(Casilla casilla)
+	private void descubrirCasilla(
+			Casilla casilla)
 			throws CasillaYaDescubiertaException {
 
 		if (casilla.isDescubierta()) {
 
 			throw new CasillaYaDescubiertaException(
 					"La casilla ya fue descubierta.");
-
 		}
 
 		casilla.descubrir();
 	}
 
-	private boolean coordenadaValida(String coordenada) {
+	private boolean coordenadaValida(
+			String coordenada) {
 
-		if (coordenada.length() < 2 || coordenada.length() > 3) {
+		if (coordenada.length() < 2
+				|| coordenada.length() > 3) {
+
 			return false;
 		}
 
-		char fila = coordenada.charAt(0);
+		char fila =
+				coordenada.charAt(0);
 
-		if (fila < 'A' || fila > 'J') {
+		if (fila < 'A'
+				|| fila > 'J') {
+
 			return false;
 		}
 
 		try {
 
-			int columna = Integer.parseInt(coordenada.substring(1));
+			int columna =
+					Integer.parseInt(
+							coordenada.substring(1));
 
-			return columna >= 1 && columna <= 10;
+			return columna >= 1
+					&& columna <= 10;
 
 		} catch (NumberFormatException e) {
 
@@ -94,17 +138,26 @@ public class JuegoControlador {
 		}
 	}
 
-	private int obtenerFila(String coordenada) {
-		return coordenada.charAt(0) - 'A';
+	private int obtenerFila(
+			String coordenada) {
+
+		return coordenada.charAt(0)
+				- 'A';
 	}
 
-	private int obtenerColumna(String coordenada) {
-		return Integer.parseInt(coordenada.substring(1)) - 1;
+	private int obtenerColumna(
+			String coordenada) {
+
+		return Integer.parseInt(
+				coordenada.substring(1))
+				- 1;
 	}
 
-	public static void main(String[] args) {
+	public static void main(
+			String[] args) {
 
-		JuegoControlador controlador = new JuegoControlador();
+		JuegoControlador controlador =
+				new JuegoControlador();
 
 		controlador.iniciarJuego();
 	}
