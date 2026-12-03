@@ -1,10 +1,12 @@
 package controlador;
 
 import excepciones.CasillaYaDescubiertaException;
+import excepciones.CoordenadaInvalidaException;
 import modelo.Casilla;
 import modelo.CasillaMina;
 import modelo.Tablero;
 import vista.ConsolaVista;
+import excepciones.CasillaMarcadaException;
 
 public class JuegoControlador {
 
@@ -22,9 +24,14 @@ public class JuegoControlador {
 
 		String coordenada = vista.leerCoordenada();
 
-		if (!coordenadaValida(coordenada)) {
+		try {
 
-			System.out.println("Coordenada inválida.");
+			validarCoordenada(coordenada);
+
+		} catch (CoordenadaInvalidaException e) {
+
+			System.out.println(e.getMessage());
+
 			return;
 		}
 
@@ -35,12 +42,11 @@ public class JuegoControlador {
 				tablero.obtenerCasilla(
 						fila,
 						columna);
-
 		try {
 
-			descubrirCasilla(casilla);
+			validarCasillaMarcada(casilla);
 
-		} catch (CasillaYaDescubiertaException e) {
+		} catch (CasillaMarcadaException e) {
 
 			System.out.println(
 					e.getMessage());
@@ -48,19 +54,23 @@ public class JuegoControlador {
 			return;
 		}
 
+		try {
+
+			descubrirCasilla(casilla);
+
+		} catch (CasillaYaDescubiertaException e) {
+
+			System.out.println(e.getMessage());
+
+			return;
+		}
+
 		if (casilla instanceof CasillaMina) {
 
-			System.out.println(
-					"========================");
-
-			System.out.println(
-					"GAME OVER");
-
-			System.out.println(
-					"Has descubierto una mina.");
-
-			System.out.println(
-					"========================");
+			System.out.println("========================");
+			System.out.println("GAME OVER");
+			System.out.println("Has descubierto una mina.");
+			System.out.println("========================");
 
 			return;
 		}
@@ -71,17 +81,10 @@ public class JuegoControlador {
 
 		if (tablero.verificarVictoria()) {
 
-			System.out.println(
-					"=====================");
-
-			System.out.println(
-					"¡FELICIDADES!");
-
-			System.out.println(
-					"HAS GANADO");
-
-			System.out.println(
-					"=====================");
+			System.out.println("=====================");
+			System.out.println("¡FELICIDADES!");
+			System.out.println("HAS GANADO");
+			System.out.println("=====================");
 
 			return;
 		}
@@ -105,6 +108,28 @@ public class JuegoControlador {
 		casilla.descubrir();
 	}
 
+	private void validarCoordenada(
+			String coordenada)
+			throws CoordenadaInvalidaException {
+
+		if (!coordenadaValida(coordenada)) {
+
+			throw new CoordenadaInvalidaException(
+					"Coordenada inválida.");
+		}
+	}
+	
+	private void validarCasillaMarcada(
+			Casilla casilla)
+			throws CasillaMarcadaException {
+
+		if (casilla.isMarcada()) {
+
+			throw new CasillaMarcadaException(
+					"La casilla está marcada.");
+		}
+	}
+	
 	private boolean coordenadaValida(
 			String coordenada) {
 
@@ -114,11 +139,9 @@ public class JuegoControlador {
 			return false;
 		}
 
-		char fila =
-				coordenada.charAt(0);
+		char fila = coordenada.charAt(0);
 
-		if (fila < 'A'
-				|| fila > 'J') {
+		if (fila < 'A' || fila > 'J') {
 
 			return false;
 		}
@@ -141,16 +164,14 @@ public class JuegoControlador {
 	private int obtenerFila(
 			String coordenada) {
 
-		return coordenada.charAt(0)
-				- 'A';
+		return coordenada.charAt(0) - 'A';
 	}
 
 	private int obtenerColumna(
 			String coordenada) {
 
 		return Integer.parseInt(
-				coordenada.substring(1))
-				- 1;
+				coordenada.substring(1)) - 1;
 	}
 
 	public static void main(
